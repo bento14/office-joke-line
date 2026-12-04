@@ -16,6 +16,12 @@ import { join } from "node:path";
 const JOKE =
   "I commute an hour to the office to sit at a hot desk beside a stranger and video-call the team I used to sit next to.";
 
+// Guard: the Laugh-Off caps entries at 200 characters. Fail loudly
+// rather than silently submitting an over-long line.
+if (JOKE.length > 200) {
+  throw new Error(`Entry is ${JOKE.length} chars, exceeds the 200-char limit`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), JOKE, "utf8");
